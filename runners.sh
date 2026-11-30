@@ -30,7 +30,10 @@ log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
 ensure_vm() {
   if ! colima status -p "$PROFILE" >/dev/null 2>&1; then
     log "starting colima profile $PROFILE"
+    # colima start makes its VM the default docker context; keep whatever the user had.
+    local prev; prev=$(docker context show 2>/dev/null || true)
     colima start "$PROFILE" >/dev/null
+    [ -n "$prev" ] && docker context use "$prev" >/dev/null 2>&1 || true
   fi
   # Job containers (services:, docker actions) see the work dir by its VM path, so it must exist there.
   colima ssh -p "$PROFILE" -- sudo install -d -o 1001 -g 1001 /opt/gha >/dev/null
