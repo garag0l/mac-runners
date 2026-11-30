@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.example.mac-runners</string>
+  <key>ProgramArguments</key><array><string>/Users/YOU/mac-runners/runners.sh</string><string>up</string></array>
+  <key>EnvironmentVariables</key><dict>
+    <key>RUNNER_REPO</key><string>you/your-repo</string>
+    <key>RUNNER_SLOTS</key><string>3</string>
+    <key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+  </dict>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><true/>
+  <key>StandardOutPath</key><string>/Users/YOU/Library/Logs/mac-runners.log</string>
+  <key>StandardErrorPath</key><string>/Users/YOU/Library/Logs/mac-runners.log</string>
+</dict></plist>
