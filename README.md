@@ -53,6 +53,10 @@ gh variable set RUNNER --repo you/your-repo --body mac-colima
 `launchctl load ~/Library/LaunchAgents/com.example.mac-runners.plist`. It starts the
 supervisor at login and restarts it if it stops. Logs go to `~/Library/Logs/mac-runners.log`.
 
+Keep `runners.sh` outside `~/Documents`, `~/Desktop` and `~/Downloads` (for example in
+`~/.local/share/mac-runners/`). macOS privacy protection stops launchd jobs from reading those
+folders, and the job fails with `Operation not permitted`.
+
 ## Settings
 
 | Variable | Default | Meaning |
